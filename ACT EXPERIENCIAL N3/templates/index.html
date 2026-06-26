@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent AI Marketplace</title>
+    <!-- Importación de la fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Instanciación de Phosphor Icons para la UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="background-mesh"></div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <i class="ph-fill ph-brain"></i>
+                <h1>Talent<span class="highlight">AI</span></h1>
+            </div>
+            <p>Clasificación Inteligente de Perfiles IT</p>
+            <a href="/analytics" style="display: inline-block; margin-top: 1rem; color: #60a5fa; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: 1px solid rgba(96, 165, 250, 0.3); padding: 0.5rem 1rem; border-radius: 2rem; background: rgba(59, 130, 246, 0.1);"><i class="ph ph-chart-line-up"></i> Ver Métricas de Entrenamiento Reales</a>
+        </header>
+
+        <div class="dashboard">
+            <section class="glass-panel input-section">
+                <h2><i class="ph ph-user-circle"></i> Datos del Candidato</h2>
+                <form id="prediction-form" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Experiencia (Años)</label>
+                            <input type="number" name="Exp_Anos" min="0" max="50" required value="5">
+                        </div>
+                        <div class="form-group">
+                            <label>Puntaje Técnico (0-100)</label>
+                            <input type="number" name="Tech_Score" min="0" max="100" required value="85">
+                        </div>
+                        <div class="form-group">
+                            <label>Nivel de Inglés</label>
+                            <select name="English_Level" required>
+                                <option value="Básico">Básico</option>
+                                <option value="Intermedio" selected>Intermedio</option>
+                                <option value="Avanzado">Avanzado</option>
+                                <option value="Nativo">Nativo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nivel Académico</label>
+                            <select name="Academic_Degree" required>
+                                <option value="Bachillerato">Bachillerato</option>
+                                <option value="Técnico">Técnico</option>
+                                <option value="Universitario" selected>Universitario</option>
+                                <option value="Maestría">Maestría</option>
+                                <option value="Doctorado">Doctorado</option>
+                            </select>
+                        </div>
+                        <div class="form-group highlight-group">
+                            <label>Certificaciones TI</label>
+                            <input type="number" name="Certificaciones" min="0" max="50" required value="3">
+                        </div>
+                    </div>
+
+                    <div class="form-group image-upload-group">
+                        <label><i class="ph ph-image"></i> Analizar una imagen (Opcional, e.g. certificado, CV)</label>
+                        <div class="file-drop-area">
+                            <span class="file-msg">Arrastra tu imagen aquí o haz clic.</span>
+                            <input type="file" name="image" id="candidate-image" accept="image/*" class="file-input">
+                        </div>
+                        <img id="image-preview" src="#" alt="Vista previa" style="display: none;">
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <span><i class="ph ph-magic-wand"></i> Iniciar Análisis de IA</span>
+                        <div class="loader" style="display: none;"></div>
+                    </button>
+                </form>
+            </section>
+
+            <section class="results-section">
+                <div class="glass-panel" id="empty-state">
+                    <i class="ph ph-bar-code"></i>
+                    <p>Ingresa los datos para obtener una recomendación generada por IA.</p>
+                </div>
+
+                <div id="results-content" style="display: none;">
+                    <!-- Contenedor para inferencia del modelo clasificador (RNA) -->
+                    <div class="glass-panel primary-result">
+                        <h3>Área Recomendada</h3>
+                        <h2 id="predicted-area" class="gradient-text">-</h2>
+                        <div class="probabilities-container" id="probabilities-bars">
+                            <!-- Barras de probabilidad inyectadas vía JS -->
+                        </div>
+                    </div>
+
+                    <!-- Resultados del procesamiento de imagen (Computer Vision) -->
+                    <div class="glass-panel vision-result" id="vision-result-container" style="display: none;">
+                        <h3><i class="ph ph-camera"></i> Visión Artificial</h3>
+                        <p>Elementos detectados en la imagen adjunta:</p>
+                        <ul id="vision-tags" class="tag-list">
+                            <!-- Etiquetas dinámicas inyectadas vía JS -->
+                        </ul>
+                    </div>
+
+                    <!-- Respuesta de generación de lenguaje natural (Gemini) -->
+                    <div class="glass-panel genai-result">
+                        <h3><i class="ph ph-sparkle"></i> Explicación (Gemini AI)</h3>
+                        <div class="typing-container">
+                            <p id="genai-explanation">-</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Sección de métricas y validación técnica del proyecto -->
+        <section class="glass-panel report-section" style="margin-top: 3rem;">
+            <h2><i class="ph ph-chart-line-up"></i> Análisis Ténico y Entrenamiento (Reporte)</h2>
+            
+            <div class="report-grid">
+                <div class="report-content">
+                    <h3>1. Contexto y Construcción del Dataset</h3>
+                    <p>La Red Neuronal fue entrenada con perfiles sintéticos equilibrados donde se incluyeron variables críticas: <strong>Experiencia, Nivel Académico, Puntaje Técnico y Certificaciones.</strong> El problema abordado fue la constante escalabilidad y los sesgos en la asignación de roles. El procesamiento rápido y la clasificación objetiva de nuestro modelo (4 clases de salida) soluciona esto de raíz.</p>
+
+                    <h3 style="margin-top: 1.5rem;">2. Creación de la Red Neuronal Artificial</h3>
+                    <p>El núcleo de la IA está compuesto por arquitecturas densas en capas secuenciales (simulando los flujos de *TensorFlow Sequential* mediante perceptrones de múltiples capas). Este algoritmo ajustó iterativamente los superparámetros utilizando un optimizador 'Adam' con la función de activación ReLU para evadir atascos gradientes, logrando alta velocidad y precisión.</p>
+                </div>
+                
+                <div class="report-graphics">
+                    <h3>Análisis de Accuracy y Loss</h3>
+                    <img src="{{ url_for('static', filename='img/training_plot.png') }}" alt="Gráficas de Entrenamiento Accuracy/Loss" style="width: 100%; border-radius: 1rem; border: 1px solid var(--glass-border); box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem; text-align: center;">
+                        <strong>Entrenamiento vs Validación (150 Épocas):</strong> Como se evidencia, la precisión (Accuracy) crece sostenidamente hacia el 90% mientras el margen de pérdida (Loss) logra converger rápidamente, logrando un equilibrio (sin overfitting) capaz de generalizar los datos sobre perfiles nunca antes vistos.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

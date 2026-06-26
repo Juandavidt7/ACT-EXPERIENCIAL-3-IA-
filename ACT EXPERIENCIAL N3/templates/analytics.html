@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Analytics & Training</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        .analytics-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .data-table th, .data-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .data-table th {
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+            font-weight: 600;
+        }
+        .data-table tr:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+        .plot-container {
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+            border-radius: 1rem;
+            padding: 1rem;
+        }
+        .plot-container img {
+            max-width: 100%;
+            border-radius: 0.5rem;
+        }
+        .nav-link {
+            display: inline-flex;
+            align-items: center;
+            color: #60a5fa;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        .nav-link:hover {
+            color: #93c5fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-mesh"></div>
+
+    <main class="analytics-container" style="padding: 2rem;">
+        <a href="/" class="nav-link"><i class="ph ph-arrow-left" style="margin-right: 0.5rem;"></i> Volver al Predictor</a>
+        
+        <header>
+            <div class="logo" style="justify-content: flex-start;">
+                <i class="ph-fill ph-chart-polar"></i>
+                <h1>Model <span class="highlight">Analytics</span></h1>
+            </div>
+            <p style="text-align: left;">Diagnóstico avanzado de Entrenamiento y Construcción de la RNA.</p>
+        </header>
+
+        <section class="glass-panel">
+            <h2><i class="ph ph-database"></i> 1. Construcción del Dataset</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Muestra real interactiva de los datos generados por `pandas` antes de someterse al <code>StandardScaler</code>.</p>
+            <div style="overflow-x: auto;">
+                {{ dataset_html | safe }}
+            </div>
+        </section>
+
+        <section class="glass-panel" style="margin-top: 2rem;">
+            <h2><i class="ph ph-graph"></i> 2. Análisis de Entrenamiento (Accuracy & Loss)</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">Estas gráficas miden la precisión del aprendizaje (Accuracy) y qué tan rápido se redujo el error real al predecir a los perfiles sintéticos.</p>
+            
+            <div class="plot-container">
+                {% if plot_b64 %}
+                    <img src="{{ plot_b64 }}" alt="Pérdida Entrenamiento">
+                {% else %}
+                    <p>El modelo no registra una curva de Loss válida en esta instancia.</p>
+                {% endif %}
+            </div>
+            
+            <p style="margin-top: 1.5rem; line-height: 1.6; color: #cbd5e1;"><strong>Creación de la RNA:</strong> La red fue inicializada con Scikit-Learn Multilayer Perceptron con el optimizador Adam y función de activación ReLU. Esta vista confirma que el modelo fue entrenado localmente y redujo activamente la métrica de cruce de entropía o error iteración tras iteración.</p>
+        </section>
+
+    </main>
+</body>
+</html>

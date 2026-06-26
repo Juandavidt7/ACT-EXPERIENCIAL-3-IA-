@@ -1,0 +1,8 @@
+flask
+pandas
+numpy
+scikit-learn
+matplotlib
+google-generativeai
+pillow
+python-dotenv
